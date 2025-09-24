@@ -1,0 +1,102 @@
+
+{%extends 'main.html'%}
+{% load static %}
+
+{%block content%}
+<!-- Hero Section Start -->
+<section class="netflix-hero">
+  <div class="netflix-hero-content">
+    <h1>Find Your Perfect Study Partner</h1>
+    <p>Join thousands of students collaborating on StudyMate</p>
+    <div class="netflix-hero-buttons">
+      <a href="{%url 'create-room'%}" class="netflix-hero-btn primary">Create Room</a>
+      <a href="{% url 'topics'%}" class="netflix-hero-btn secondary">Browse Topics</a>
+    </div>
+  </div>
+  <div class="netflix-hero-overlay"></div>
+</section>
+<!-- Hero Section End -->
+
+<div class="container netflix-content">
+  <div class="netflix-row">
+    <!-- Topics Sidebar -->
+    <div class="netflix-sidebar">
+      {% include 'base/topic_component.html'%}
+    </div>
+    
+    <!-- Main Content -->
+    <div class="netflix-main-content">
+      <!-- Mobile Menu -->
+      <div class="netflix-mobile-menu">
+        <form action="{%url 'home'%}" method="GET" class="netflix-mobile-search">
+          <div class="netflix-search-icon">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32">
+              <title>search</title>
+              <path d="M32 30.586l-10.845-10.845c1.771-2.092 2.845-4.791 2.845-7.741 0-6.617-5.383-12-12-12s-12 5.383-12 12c0 6.617 5.383 12 12 12 2.949 0 5.649-1.074 7.741-2.845l10.845 10.845 1.414-1.414zM12 22c-5.514 0-10-4.486-10-10s4.486-10 10-10c5.514 0 10 4.486 10 10s-4.486 10-10 10z"></path>
+            </svg>
+          </div>
+          <input name="q" placeholder="Search for rooms..." class="netflix-search-input" />
+        </form>
+        <div class="netflix-mobile-actions">
+          <a class="netflix-mobile-btn" href="{% url 'topics'%}">Topics</a>
+          <a class="netflix-mobile-btn" href="{%url 'activity'%}">Activity</a>
+        </div>
+      </div>
+      
+      <!-- Room Section Header -->
+      <div class="netflix-section-header">
+        <div class="netflix-section-title">
+          <h2>Study Rooms</h2>
+          <p>{{room_count}} Rooms available</p>
+        </div>
+        <a class="netflix-create-btn" href="{%url 'create-room'%}">
+          <svg width="20" height="20">
+            <use href="{% static 'images/netflix-icons.svg' %}#icon-create"></use>
+          </svg>
+          Create Room
+        </a>
+      </div>
+      
+      <!-- Room Cards -->
+      <div class="netflix-card-grid">
+        {% for room in rooms %}
+        <div class="netflix-card">
+          <div class="netflix-card-header">
+            <a href="{% url 'profile' room.host.id %}" class="netflix-card-author">
+              <div class="avatar avatar--small netflix-avatar">
+                <img src="https://randomuser.me/api/portraits/women/11.jpg" />
+              </div>
+              <span>@{{room.host.username}}</span>
+            </a>
+            <div class="netflix-card-meta">
+              <span>{{room.created|timesince}} ago</span>
+            </div>
+          </div>
+          <a href="{% url 'room' room.id %}" class="netflix-card-content">
+            <h3>{{room.name}}</h3>
+          </a>
+          <div class="netflix-card-footer">
+            <div class="netflix-card-stats">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32">
+                <title>user-group</title>
+                <path d="M30.539 20.766c-2.69-1.547-5.75-2.427-8.92-2.662 0.649 0.291 1.303 0.575 1.918 0.928 0.715 0.412 1.288 1.005 1.71 1.694 1.507 0.419 2.956 1.003 4.298 1.774 0.281 0.162 0.456 0.487 0.456 0.85v4.65h-4v2h5c0.553 0 1-0.447 1-1v-5.65c0-1.077-0.56-2.067-1.461-2.584z"></path>
+                <path d="M22.539 20.766c-6.295-3.619-14.783-3.619-21.078 0-0.901 0.519-1.461 1.508-1.461 2.584v5.65c0 0.553 0.447 1 1 1h22c0.553 0 1-0.447 1-1v-5.651c0-1.075-0.56-2.064-1.461-2.583zM22 28h-20v-4.65c0-0.362 0.175-0.688 0.457-0.85 5.691-3.271 13.394-3.271 19.086 0 0.282 0.162 0.457 0.487 0.457 0.849v4.651z"></path>
+                <path d="M19.502 4.047c0.166-0.017 0.33-0.047 0.498-0.047 2.757 0 5 2.243 5 5s-2.243 5-5 5c-0.168 0-0.332-0.030-0.498-0.047-0.424 0.641-0.944 1.204-1.513 1.716 0.651 0.201 1.323 0.331 2.011 0.331 3.859 0 7-3.141 7-7s-3.141-7-7-7c-0.688 0-1.36 0.131-2.011 0.331 0.57 0.512 1.089 1.075 1.513 1.716z"></path>
+                <path d="M12 16c3.859 0 7-3.141 7-7s-3.141-7-7-7c-3.859 0-7 3.141-7 7s3.141 7 7 7zM12 4c2.757 0 5 2.243 5 5s-2.243 5-5 5-5-2.243-5-5c0-2.757 2.243-5 5-5z"></path>
+              </svg>
+              <span>{{room.participants.all.count}} Joined</span>
+            </div>
+            <div class="netflix-card-topic">{{room.topic.name}}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <!-- Activity Sidebar -->
+    <div class="netflix-activity-sidebar">
+      {% include 'base/activity_component.html'%}
+    </div>
+  </div>
+</div>
+{%endblock content%}

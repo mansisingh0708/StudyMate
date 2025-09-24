@@ -1,0 +1,54 @@
+{% for room in rooms %}
+          <div class="netflix-room-card">
+            <div class="netflix-room-header">
+              <a href="{% url 'profile' room.host.id %}" class="netflix-room-author">
+                <div class="netflix-avatar">
+                  <img src="https://randomuser.me/api/portraits/women/11.jpg" alt="{{room.host.username}}" />
+                </div>
+                <span>@{{room.host.username}}</span>
+              </a>
+              <div class="netflix-room-time">
+                <svg width="16" height="16">
+                  <use href="/static/images/netflix-icons.svg#icon-clock"></use>
+                </svg>
+                <span>{{room.created|timesince}} ago</span>
+              </div>
+            </div>
+            
+            <div class="netflix-room-content">
+              <h3><a href="{% url 'room' room.id %}">{{room.name}}</a></h3>
+              <p class="netflix-room-description">{{room.description|truncatechars:150}}</p>
+            </div>
+            
+            <div class="netflix-room-footer">
+              <div class="netflix-room-topic">
+                <svg width="16" height="16">
+                  <use href="/static/images/netflix-icons.svg#icon-topics"></use>
+                </svg>
+                <span>{{room.topic.name}}</span>
+              </div>
+              
+              <div class="netflix-room-participants">
+                <svg width="16" height="16">
+                  <use href="/static/images/netflix-icons.svg#icon-user-group"></use>
+                </svg>
+                <span>{{room.participants.all.count}} Joined</span>
+              </div>
+              
+              <a href="{% url 'room' room.id %}" class="netflix-room-join-btn">Join Room</a>
+            </div>
+          </div>
+    {%endfor%}
+
+  {% comment %} {% for room in rooms %}
+      <div>
+            {% comment %} {%if request.user == room.host%}
+            <a href="{% url 'update-room' room.id %}">Update</a>
+            <a href="{% url 'delete-room' room.id %}">Delete</a> 
+            {%endif%} {% endcomment %}
+            {% comment %} <a href = "{% url 'profile' room.host.id%}">@{{room.host.username}}</a>
+            <h5>{{room.id}}---<a href="{%url 'room' room.id%}">{{room.name}}</a></h5>
+              <small>{{room.topic.name}}</small>
+              <hr>
+          </div>
+        {% endfor%} {% endcomment %}

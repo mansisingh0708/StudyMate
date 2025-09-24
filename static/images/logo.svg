@@ -1,0 +1,48 @@
+<svg width="512" height="120" viewBox="0 0 512 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Netflix-style logo for StudyMate -->
+  <path d="M0 10C0 4.47715 4.47715 0 10 0H502C507.523 0 512 4.47715 512 10V110C512 115.523 507.523 120 502 120H10C4.47715 120 0 115.523 0 110V10Z" fill="#111111"/>
+  
+  <!-- S -->
+  <path d="M30 30C30 25.5817 33.5817 22 38 22H52C56.4183 22 60 25.5817 60 30V32C60 36.4183 56.4183 40 52 40H38C33.5817 40 30 43.5817 30 48V50C30 54.4183 33.5817 58 38 58H52C56.4183 58 60 61.5817 60 66V68C60 72.4183 56.4183 76 52 76H38C33.5817 76 30 72.4183 30 68" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- T -->
+  <path d="M70 22H110" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  <path d="M90 22V76" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- U -->
+  <path d="M120 22V60C120 68.8366 127.163 76 136 76H144C152.837 76 160 68.8366 160 60V22" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- D -->
+  <path d="M170 22H184C201.673 22 216 36.3269 216 54V54C216 71.6731 201.673 86 184 86H170V22Z" stroke="#E50914" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Y -->
+  <path d="M226 22L246 49L266 22" stroke="#E50914" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246 49V76" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- M -->
+  <path d="M276 76V22L306 52L336 22V76" stroke="#E50914" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- A -->
+  <path d="M346 76V30C346 25.5817 349.582 22 354 22H378C382.418 22 386 25.5817 386 30V76" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  <path d="M346 49H386" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- T -->
+  <path d="M396 22H436" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  <path d="M416 22V76" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- E -->
+  <path d="M446 22H486" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  <path d="M446 49H476" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  <path d="M446 76H486" stroke="#E50914" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Shine effect -->
+  <rect x="0" y="0" width="512" height="120" fill="url(#paint0_linear)" fill-opacity="0.1"/>
+  
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="512" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

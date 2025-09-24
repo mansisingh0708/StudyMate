@@ -1,0 +1,14 @@
+{% load static %}
+<svg width="0" height="0" style="display:none;">
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-home"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-study"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-topics"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-messages"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-profile"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-search"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-create"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-delete"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-edit"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-notification"></use>
+  <use href="{% static 'images/netflix-icons.svg' %}#icon-chevron-down"></use>
+</svg>

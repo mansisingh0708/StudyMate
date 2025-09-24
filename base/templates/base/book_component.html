@@ -1,0 +1,39 @@
+{% extends "main.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Shop Books Hero Section -->
+<section class="netflix-hero">
+  <div class="netflix-hero-content">
+    <h1>Shop Books</h1>
+    <p>Find the perfect books for your studies</p>
+  </div>
+  <div class="netflix-hero-overlay"></div>
+</section>
+
+<div class="container netflix-content">
+  <div class="netflix-section-header">
+    <div class="netflix-section-title">
+      <h2>Available Books</h2>
+      <p>{{books.count}} Books available</p>
+    </div>
+  </div>
+  
+  <div class="netflix-books-grid">
+    {% for book in books %}
+    <div class="netflix-book-card fade-in">
+      <div class="netflix-book-image">
+        <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg" alt="{{ book.title }}" onerror="this.src='{% static 'images/default-book.jpg' %}'">
+      </div>
+      <div class="netflix-book-info">
+        <h3>{{ book.title }}</h3>
+        <p class="netflix-book-author">{{ book.author }}</p>
+        <p class="netflix-book-price">${{ book.price }}</p>
+        <a href="{% url 'book' book.id %}" class="netflix-book-btn">View Details</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock content %}

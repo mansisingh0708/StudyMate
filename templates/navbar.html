@@ -1,0 +1,112 @@
+{%load static%}
+<header class="netflix-header">
+      <div class="container netflix-nav-container">
+        <div class="netflix-nav-left">
+          <a href="{% url 'home'%}" class="netflix-logo">
+            <img src="{% static 'images/logo.svg ' %}" />
+            <h1>StudyMate</h1>
+          </a>
+          <nav class="netflix-main-nav">
+            <a href="{% url 'home'%}" class="netflix-nav-link active">
+              <svg width="20" height="20">
+                <use href="{% static 'images/netflix-icons.svg' %}#icon-home"></use>
+              </svg>
+              Home
+            </a>
+            <a href="{% url 'topics' %}" class="netflix-nav-link">
+              <svg width="20" height="20">
+                <use href="{% static 'images/netflix-icons.svg' %}#icon-topics"></use>
+              </svg>
+              Topics
+            </a>
+            <a href="{% url 'home' %}" class="netflix-nav-link">
+              <svg width="20" height="20">
+                <use href="{% static 'images/netflix-icons.svg' %}#icon-study"></use>
+              </svg>
+              Rooms
+            </a>
+            <a href="{% url 'activity' %}" class="netflix-nav-link">
+              <svg width="20" height="20">
+                <use href="{% static 'images/netflix-icons.svg' %}#icon-messages"></use>
+              </svg>
+              Messages
+            </a>
+            <a href="{% url 'books' %}" class="netflix-nav-link">
+              <svg width="20" height="20">
+                <use href="{% static 'images/netflix-icons.svg' %}#icon-study"></use>
+              </svg>
+              Shop Books
+            </a>
+          </nav>
+        </div>
+        
+        <div class="netflix-nav-right">
+          <form class="netflix-search" method="GET" action="{% url 'home' %}">
+            <div class="netflix-search-icon">
+              <svg width="20" height="20">
+                <use href="{% static 'images/netflix-icons.svg' %}#icon-search"></use>
+              </svg>
+            </div>
+            <input name="q" placeholder="Search for rooms..." class="netflix-search-input" />
+          </form>
+          
+          <!-- Logged In -->
+          {% if request.user.is_authenticated %}
+          <div class="netflix-user-menu">
+            <a href="{% url 'profile' request.user.id %}" class="netflix-user-profile">
+              <div class="avatar avatar--medium active netflix-avatar">
+                <img src="https://randomuser.me/api/portraits/men/37.jpg" />
+              </div>
+              <div class="netflix-caret-down">
+                <svg width="20" height="20">
+                  <use href="{% static 'images/netflix-icons.svg' %}#icon-chevron-down"></use>
+                </svg>
+              </div>
+            </a>
+            <div class="netflix-dropdown-menu">
+              <div class="netflix-dropdown-header">
+                <p>Signed in as <strong>{{request.user}}</strong></p>
+              </div>
+              <div class="netflix-dropdown-links">
+                <a href="{% url 'profile' request.user.id %}" class="netflix-dropdown-link">
+                  <svg width="20" height="20">
+                    <use href="{% static 'images/netflix-icons.svg' %}#icon-profile"></use>
+                  </svg>
+                  Profile
+                </a>
+                <a href="#" class="netflix-dropdown-link">
+                  <svg width="20" height="20">
+                    <use href="{% static 'images/netflix-icons.svg' %}#icon-edit"></use>
+                  </svg>
+                  Settings
+                </a>
+                <a href="{% url 'logout' %}" class="netflix-dropdown-link">
+                  <svg width="20" height="20">
+                    <use href="{% static 'images/netflix-icons.svg' %}#icon-delete"></use>
+                  </svg>
+                  Logout
+                </a>
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <!-- Not Logged In -->
+          <div class="netflix-auth-buttons">
+            <a href="{% url 'login'%}" class="netflix-signin-btn">Sign In</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+
+
+
+{% comment %} <p> Hello {{request.user}}</p>
+<a href = "{% url 'logout' %}">Logout</a>
+{%else%}
+<a href = "{% url 'login' %}">login</a>
+{%endif%} {% endcomment %}
+
+
+

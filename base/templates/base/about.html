@@ -1,0 +1,198 @@
+{%extends 'main.html'%}
+{% load static %}
+{%block content%}
+<main class="netflix-main netflix-about-page">
+  <div class="netflix-container">
+    <div class="netflix-about-header fade-in">
+      <h1>About StudyMate</h1>
+      <p>Your ultimate platform for collaborative learning and knowledge sharing</p>
+    </div>
+    
+    <div class="netflix-about-content">
+      <section class="netflix-about-section fade-in">
+        <div class="netflix-about-icon">
+          <svg width="48" height="48">
+            <use href="{% static 'images/netflix-icons.svg' %}#icon-study"></use>
+          </svg>
+        </div>
+        <div class="netflix-about-text">
+          <h2>Study Rooms</h2>
+          <p>Create or join virtual study rooms focused on specific topics. Collaborate with peers, share resources, and engage in meaningful discussions to enhance your learning experience.</p>
+        </div>
+      </section>
+      
+      <section class="netflix-about-section fade-in">
+        <div class="netflix-about-icon">
+          <svg width="48" height="48">
+            <use href="{% static 'images/netflix-icons.svg' %}#icon-messages"></use>
+          </svg>
+        </div>
+        <div class="netflix-about-text">
+          <h2>Real-time Messaging</h2>
+          <p>Communicate with fellow learners through our intuitive messaging system. Ask questions, share insights, and build connections with students from around the world.</p>
+        </div>
+      </section>
+      
+      <section class="netflix-about-section fade-in">
+        <div class="netflix-about-icon">
+          <svg width="48" height="48">
+            <use href="{% static 'images/netflix-icons.svg' %}#icon-topics"></use>
+          </svg>
+        </div>
+        <div class="netflix-about-text">
+          <h2>Topic Exploration</h2>
+          <p>Browse through a wide range of academic topics and find study rooms that match your interests. Our topic-based organization makes it easy to discover relevant content.</p>
+        </div>
+      </section>
+      
+      <section class="netflix-about-section fade-in">
+        <div class="netflix-about-icon">
+          <svg width="48" height="48">
+            <use href="{% static 'images/netflix-icons.svg' %}#icon-study"></use>
+          </svg>
+        </div>
+        <div class="netflix-about-text">
+          <h2>Book Shop</h2>
+          <p>Access a curated collection of educational books to support your studies. Find recommended readings for various topics and enhance your learning resources.</p>
+        </div>
+      </section>
+      
+      <section class="netflix-about-section fade-in">
+        <div class="netflix-about-icon">
+          <svg width="48" height="48">
+            <use href="{% static 'images/netflix-icons.svg' %}#icon-profile"></use>
+          </svg>
+        </div>
+        <div class="netflix-about-text">
+          <h2>User Profiles</h2>
+          <p>Create your personalized profile to showcase your interests, track your participation, and connect with like-minded learners. Build your academic network and reputation.</p>
+        </div>
+      </section>
+    </div>
+    
+    <div class="netflix-about-cta fade-in">
+      <h2>Ready to enhance your learning experience?</h2>
+      <a href="{% url 'register' %}" class="netflix-btn">Join StudyMate Today</a>
+    </div>
+  </div>
+</main>
+
+<style>
+  .netflix-about-page {
+    padding: 4rem 0;
+    background-color: var(--color-bg);
+  }
+  
+  .netflix-about-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .netflix-about-header h1 {
+    font-size: 3.6rem;
+    color: var(--color-light);
+    margin-bottom: 1rem;
+  }
+  
+  .netflix-about-header p {
+    font-size: 1.8rem;
+    color: var(--color-light-gray);
+  }
+  
+  .netflix-about-content {
+    display: grid;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+  
+  .netflix-about-section {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: var(--color-dark-medium);
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .netflix-about-section:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .netflix-about-icon {
+    flex-shrink: 0;
+  }
+  
+  .netflix-about-icon svg {
+    fill: var(--color-main);
+  }
+  
+  .netflix-about-text h2 {
+    font-size: 2.2rem;
+    color: var(--color-light);
+    margin-bottom: 1rem;
+  }
+  
+  .netflix-about-text p {
+    font-size: 1.6rem;
+    color: var(--color-light-gray);
+    line-height: 1.6;
+  }
+  
+  .netflix-about-cta {
+    text-align: center;
+    padding: 3rem;
+    background-color: var(--color-dark-medium);
+    border-radius: 8px;
+  }
+  
+  .netflix-about-cta h2 {
+    font-size: 2.4rem;
+    color: var(--color-light);
+    margin-bottom: 2rem;
+  }
+  
+  .netflix-btn {
+    display: inline-block;
+    padding: 1.2rem 2.4rem;
+    background-color: var(--color-main);
+    color: var(--color-light);
+    font-size: 1.6rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  
+  .netflix-btn:hover {
+    background-color: #f40612;
+  }
+  
+  /* Animations */
+  .fade-in {
+    animation: fadeIn 0.8s ease-in-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .netflix-about-section {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .netflix-about-header h1 {
+      font-size: 2.8rem;
+    }
+    
+    .netflix-about-header p {
+      font-size: 1.6rem;
+    }
+  }
+</style>
+{%endblock content%}

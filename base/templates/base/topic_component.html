@@ -1,0 +1,28 @@
+<div class="netflix-topics">
+  <div class="netflix-topics-header">
+    <h2>Browse Topics</h2>
+  </div>
+  <ul class="netflix-topics-list">
+    <li>
+      <a href="{% url 'home' %}" class="netflix-topic-item {% if not request.GET.q %}active{% endif %}">
+        <span class="netflix-topic-name">All</span>
+        <span class="netflix-topic-count">{{topics.count}}</span>
+      </a>
+    </li>
+    {% for topic in topics %} 
+    <li>
+      <a href="{% url 'home' %}?q={{topic.name}}" class="netflix-topic-item {% if request.GET.q == topic.name %}active{% endif %}">
+        <span class="netflix-topic-name">{{topic.name}}</span>
+        <span class="netflix-topic-count">{{topic.room_set.all.count}}</span>
+      </a>
+    </li>
+    {%endfor%}
+  </ul>
+  <a class="netflix-topics-more" href="{%url 'topics'%}">
+    <span>View All Topics</span>
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32">
+      <title>chevron-right</title>
+      <path d="M12 1l-12 12 12 12 3.5-3.5-7-7 7-7z" transform="rotate(180 8 13)"></path>
+    </svg>
+  </a>
+</div>
